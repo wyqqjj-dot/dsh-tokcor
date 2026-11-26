@@ -1,0 +1,10 @@
+node_modules/
+backups/
+*.log
+.DS_Store
+
+# 本机数据，绝不入库
+tokcor-ledger.json
+tokcor-pricing.json
+tokcor-pricing.prev.json
+tokcor-balance.json

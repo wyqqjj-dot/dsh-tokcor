@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  dsh-tokcor 每日官方定价同步（macOS LaunchAgent 模板）。
+
+  为什么要在 DSH 之外跑：角标本身每 60 秒读一次本地价目表，价目表由本任务每天抓两次
+  官方文档刷新。抓取失败或页面改版时 pricing-sync.mjs 会保留旧表并以退出码 1 结束，
+  日志留在 StandardErrorPath 里，不会把错价写进账本。
+
+  不要手改这个文件：跑 ../scripts/install-launchd.sh 生成你自己的副本（会替换占位符）。
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.dsh-tokcor-pricing-sync</string>
+
+	<key>ProgramArguments</key>
+	<array>
+		<string>__NODE__</string>
+		<string>__SCRIPT__</string>
+	</array>
+
+	<key>WorkingDirectory</key>
+	<string>__REPO__</string>
+
+	<!-- 每天 09:05 与 21:05 各跑一次：覆盖官方可能在任一时段改价的情况。 -->
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>5</integer></dict>
+		<dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>5</integer></dict>
+	</array>
+
+	<key>RunAtLoad</key>
+	<true/>
+
+	<key>StandardOutPath</key>
+	<string>__DSH_HOME__/logs/tokcor-pricing-sync.log</string>
+	<key>StandardErrorPath</key>
+	<string>__DSH_HOME__/logs/tokcor-pricing-sync.err.log</string>
+
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+</dict>
+</plist>

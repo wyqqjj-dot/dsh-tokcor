@@ -1,0 +1,68 @@
+{
+  "name": "dsh-tokcor",
+  "description": "DSH 右下角 token 计价角标：会话用量与花费、账户余额、日/累计账本；价格从官方定价页自动同步，按真实模型与高峰/空闲时段以人民币计价。",
+  "version": "2.0.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": "^18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "deepseek-harness",
+    "plugin",
+    "token",
+    "usage",
+    "pricing",
+    "cost"
+  ],
+  "author": "wyqqjj-dot",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wyqqjj-dot/dsh-tokcor.git"
+  },
+  "homepage": "https://github.com/wyqqjj-dot/dsh-tokcor#readme",
+  "bugs": {
+    "url": "https://github.com/wyqqjj-dot/dsh-tokcor/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node ../run-tests.sh"
+  }
+}
